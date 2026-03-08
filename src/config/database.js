@@ -1,8 +1,9 @@
 const { Pool } = require('pg');
 
 /**
- * Configuração do pool de conexões com PostgreSQL.
+ * Configuração do pool de conexões com PostgreSQL (Supabase).
  * Utiliza variáveis de ambiente para manter credenciais seguras.
+ * SSL é obrigatório para conexões com o Supabase.
  */
 const pool = new Pool({
   host: process.env.DB_HOST,
@@ -10,6 +11,7 @@ const pool = new Pool({
   database: process.env.DB_NAME,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
+  ssl: { rejectUnauthorized: false },
 });
 
 // Loga evento de conexão para debug
